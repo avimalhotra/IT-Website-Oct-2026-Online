@@ -48,7 +48,7 @@ header h1{ font-size: 3.2rem;}
 header h1 a{ color: inherit;}
 header ul{ list-style: none; padding: 0; gap: 3rem;}
 header ul a{ color: inherit; font-weight: 600;}
-.menu{ border: 1px solid; color: var(--blue); border-radius: 5px; width: 36px; aspect-ratio: 1/1; display: none; font-size: 20px;}
+.menu{ border: 1px solid; color: var(--blue); border-radius: 5px; width: 40px; height: 30px; display: none; font-size: 20px;}
 
 .banner img{ float: right;}
 .banner h2{ font-size: 2em; font-weight: 600;}
@@ -82,7 +82,7 @@ header ul a{ color: inherit; font-weight: 600;}
 .accordion .collapse{ display: none;}
 .accordion .collapse .flex{ gap: 2rem;}
 .accordion li:first-child .collapse{ display: block;}
-.accordion li:first-child a.vert, .accordion li:hover a.vert{ border-color: var(--blue);}
+.accordion li.active a.vert, .accordion li:hover a.vert{ border-color: var(--blue);}
 .accordion a.vert{height: 300px; writing-mode: sideways-lr; flex-shrink: 0; text-align: center; line-height: 81px; font-size: 24px; font-weight: 500; color: var(--blue); box-shadow: 0 0 18px #0000001a; border-radius: 5px; border: 2px solid transparent;}
 .accordion .acc-img{ flex-shrink: 0;}
 .accordion .acc-text h3{font-size: 24px; font-weight: 500; }
@@ -141,7 +141,9 @@ header ul a{ color: inherit; font-weight: 600;}
 }
 
 @media screen and (max-width:767px){
-     .collapse{ display: none;}
+     header .collapse{ display: none; position: absolute; left: 0; right: 0; padding: 1rem; background: #132577dd; text-align: right;}
+     header .collapse .flex{ flex-flow: column;}
+     header ul{ gap: 1rem;}
      .menu{ display: inline-block;}
      .col-m-3{ grid-column: span 3;}
      .col-m-4{ grid-column: span 4;}
@@ -156,6 +158,6 @@ header ul a{ color: inherit; font-weight: 600;}
      .col-p-4{ grid-column: span 4;}
      .col-p-6{ grid-column: span 6;}
      .col-p-12{ grid-column: span 12;}
-     .collapse .flex{ flex-flow: column;}
      .f-bottom .flex{ flex-flow: column; gap: 3rem;}
+     .accordion .collapse .flex{ flex-flow: column; }
 }

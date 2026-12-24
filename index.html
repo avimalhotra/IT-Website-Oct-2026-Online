@@ -137,7 +137,7 @@
                     </div>
                     <div class="accordion">
                          <ul class="flex">
-                              <li class="flex">
+                              <li class="flex active">
                                    <a href="" class="vert">OUR MISSION</a>
                                    <div class="collapse">
                                         <div class="flex align-center">
@@ -343,5 +343,28 @@
                </div>
           </div>
      </footer>
+<script src="https://code.jquery.com/jquery-4.1.0.min.js"></script>     
+<script>
+$(function(){
+     
+     $(".menu").click(function(){
+          $(".collapse").slideToggle();
+          $(".menu span").toggleClass("fa-bars");
+          $(".menu span").toggleClass("fa-times");
+     });
+
+     $(".accordion a.vert").click(function(e){
+          e.preventDefault();
+
+          $(".accordion li").removeClass("active");
+          $(this).parent().addClass("active");
+
+          $(".accordion .collapse").fadeOut(0);
+          $(this).next(".collapse").fadeIn(400);
+
+     })
+     
+});
+</script>
 </body>
 </html>
